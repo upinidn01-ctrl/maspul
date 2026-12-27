@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Air Minum MASPUL Timika | Isi Ulang Galon & Pesan Antar</title>
-<meta name="description" content="Depot Air Minum MASPUL di Jl. Busiri Ujung, Timika. Air pegunungan dengan filterisasi ozon & UV 12 GPM. Isi ulang Rp7.000, diantar Rp8.000.">
+<meta name="description" content="Depot Air Minum MASPUL di Jl. Busiri Ujung, Timika. Air pegunungan dengan filterisasi ozon & UV 12 GPM. Pesan antar Rp8.000 per galon.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
@@ -16,7 +16,7 @@ section{scroll-margin-top:7rem}
 .btn{display:inline-block;text-align:center;border-radius:999px;font-weight:800;padding:.85rem 1.5rem}
 a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Depot Air Minum MASPUL","telephone":"+6281361127536","priceRange":"Rp7.000 - Rp8.000","address":{"@type":"PostalAddress","streetAddress":"Jl. Busiri Ujung (Samping Toko Ara)","addressLocality":"Timika","addressRegion":"Papua Tengah","addressCountry":"ID"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Depot Air Minum MASPUL","telephone":"+6281361127536","priceRange":"Rp8.000","address":{"@type":"PostalAddress","streetAddress":"Jl. Busiri Ujung (Samping Toko Ara)","addressLocality":"Timika","addressRegion":"Papua Tengah","addressCountry":"ID"}}</script>
 </head>
 <body class="font-isi text-dalam bg-white">
 
@@ -43,7 +43,6 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
       <a href="#kalkulator" class="underline font-extrabold">Hitung pesanan</a>
       <div class="mt-6 flex flex-col sm:flex-row gap-3">
         <a class="btn bg-kuning text-dalam" href="https://wa.me/6281361127536?text=Halo%20MASPUL%2C%20saya%20mau%20pesan%20antar%20air%20galon.%0AJumlah%3A%20%0AAlamat%3A%20">Pesan Antar (Rp8.000)</a>
-        <a class="btn border-2 border-white" href="https://wa.me/6281361127536?text=Halo%20MASPUL%2C%20saya%20mau%20isi%20ulang%20dan%20ambil%20sendiri.%0AJumlah%20galon%3A%20">Bawa Sendiri (Rp7.000)</a>
       </div>
     </div>
     <div class="hidden md:block mx-auto w-52" aria-hidden="true">
@@ -89,7 +88,7 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
 <section id="harga" class="bg-muda py-14">
   <div class="max-w-3xl mx-auto px-4">
     <h2 class="font-judul font-extrabold text-3xl md:text-4xl text-center">Harga isi ulang per galon</h2>
-    <div class="mt-8 grid sm:grid-cols-2 gap-5">
+    <div class="mt-8 grid max-w-sm mx-auto gap-5">
       <article class="bg-white rounded-3xl overflow-hidden shadow-lg flex flex-col">
         <div class="stiker"></div>
         <div class="p-6 flex flex-col flex-1">
@@ -99,16 +98,10 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
           <a class="btn mt-auto bg-merah text-white" href="https://wa.me/6281361127536?text=Halo%20MASPUL%2C%20saya%20mau%20pesan%20antar%20(Rp8.000%2Fgalon).%0AJumlah%3A%20%0AAlamat%3A%20">Pesan diantar</a>
         </div>
       </article>
-      <article class="bg-white rounded-3xl p-6 flex flex-col border-2 border-air">
-        <h3 class="font-extrabold text-air">Bawa / Ambil Sendiri</h3>
-        <p class="font-judul font-extrabold text-5xl text-air mt-2">Rp7.000</p>
-        <p class="mt-2 mb-6 text-slate-600">Bawa galon ke depot dan hemat Rp1.000 per galon.</p>
-        <a class="btn mt-auto bg-air text-white" href="https://wa.me/6281361127536?text=Halo%20MASPUL%2C%20saya%20mau%20ambil%20sendiri%20(Rp7.000%2Fgalon).%0AJumlah%3A%20">Kabari lewat WA</a>
-      </article>
     </div>
     <div id="kalkulator" class="scroll-mt-28 mt-8 bg-white rounded-3xl p-6 shadow-lg grid sm:grid-cols-2 gap-4">
       <h3 class="sm:col-span-2 font-judul font-extrabold text-2xl">Hitung dan kirim pesanan</h3>
-      <label class="font-extrabold text-sm">Layanan<select id="layanan" class="mt-1 w-full border-2 rounded-xl p-2"><option value="8000">Pesan Antar (Rp8.000)</option><option value="7000">Ambil Sendiri (Rp7.000)</option></select></label>
+      <label class="font-extrabold text-sm">Layanan<select id="layanan" class="mt-1 w-full border-2 rounded-xl p-2"><option value="8000">Pesan Antar (Rp8.000)</option></select></label>
       <label class="font-extrabold text-sm">Jumlah galon<input id="jumlah" type="number" min="1" value="2" class="mt-1 w-full border-2 rounded-xl p-2"></label>
       <label id="wrap-alamat" class="sm:col-span-2 font-extrabold text-sm">Alamat / patokan<input id="alamat" class="mt-1 w-full border-2 rounded-xl p-2"></label>
       <div id="wrap-lokasi" class="sm:col-span-2">
