@@ -39,7 +39,7 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
     <div>
       <h1 class="font-judul font-extrabold text-4xl md:text-6xl leading-tight">Air Sehat &amp; Higienis untuk Keluarga Timika</h1>
       <p class="mt-4 text-lg text-sky-100 max-w-xl">Dari sumber air pegunungan, diproses dengan filterisasi ozon dan ultraviolet 12 GPM. Air lebih segar dan tahan lama.</p>
-      <p class="mt-4 font-extrabold text-kuning" id="status">Buka 06.30 - 18.30 WIT</p>
+      <p class="mt-4 font-extrabold text-kuning whitespace-pre-line" id="status">Lihat jadwal di bagian Lokasi</p>
       <a href="#kalkulator" class="underline font-extrabold">Hitung pesanan</a>
       <div class="mt-6 flex flex-col sm:flex-row gap-3">
         <a class="btn bg-kuning text-dalam" href="https://wa.me/6281361127536?text=Halo%20MASPUL%2C%20saya%20mau%20pesan%20antar%20air%20galon.%0AJumlah%3A%20%0AAlamat%3A%20">Pesan Antar (Rp8.000)</a>
@@ -121,7 +121,7 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
   <div>
     <h2 class="font-judul font-extrabold text-3xl md:text-4xl">Lokasi &amp; jam buka</h2>
     <address class="not-italic mt-4 text-lg">Jl. Busiri Ujung (Samping Toko Ara),<br>Timika, Papua</address>
-    <p class="mt-3 font-extrabold">06.30 - 18.30 WIT</p>
+    <p class="mt-3 font-extrabold">Pengantaran: setiap hari 06.30 - 18.30 WIT<br>Bawa sendiri: Minggu-Jumat 06.30 - 21.00 WIT<br>Tutup saat Idul Fitri, Idul Adha, dan 1 Januari</p>
     <p class="mt-1">WhatsApp: <a class="underline text-air font-extrabold" href="https://wa.me/6281361127536">0813-6112-7536</a></p>
   </div>
   <!-- Ganti src dengan kode "Sematkan peta" dari titik depot -->
@@ -137,8 +137,16 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
 <a href="https://wa.me/6281361127536?text=Halo%20MASPUL%2C%20saya%20mau%20pesan%20air%20galon." aria-label="Chat WhatsApp 0813-6112-7536" class="btn fixed right-4 bottom-4 z-30 bg-[#128c4a] text-white shadow-xl">💬 WhatsApp</a>
 <script>
 const $=id=>document.getElementById(id);
-const d=new Date(), m=((d.getUTCHours()+9)%24)*60+d.getUTCMinutes();
-$('status').textContent=(m>=390&&m<=1110)?'Sedang buka • 06.30 - 18.30 WIT':'Tutup • Buka '+(m<390?'hari ini':'besok')+' 06.30 WIT';
+function jadwal(){
+  const w=new Date(Date.now()+9*3600000), m=w.getUTCHours()*60+w.getUTCMinutes();
+  const mode=typeof MODE==='string'?MODE:'otomatis';
+  const libur=(typeof LIBUR==='object'?LIBUR:[]).includes(w.toISOString().slice(0,10));
+  const tutupDepot=w.getUTCDay()===6?1110:1260;
+  const cek=akhir=>mode==='buka'||(mode!=='tutup'&&!libur&&m>=390&&m<akhir);
+  const antar=mode!=='antar-tutup'&&cek(1110), depot=cek(tutupDepot);
+  $('status').textContent=(libur&&mode==='otomatis'?'Hari ini libur\n':'')+'Pengantaran: '+(antar?'BUKA':'TUTUP')+'\nBawa sendiri: '+(depot?'BUKA':'TUTUP');
+}
+const s=document.createElement('script'); s.src='jadwal.js?t='+Date.now(); s.onload=s.onerror=jadwal; document.head.appendChild(s);
 function hitung(){
   const h=+$('layanan').value, q=Math.max(1,parseInt($('jumlah').value,10)||1), t='Rp'+(h*q).toLocaleString('id-ID'), antar=h===8000;
   $('wrap-alamat').hidden=!antar; $('total').textContent=t;
