@@ -177,7 +177,7 @@ function kunci(buka,mode){
 document.addEventListener('click',e=>{
   if(!e.target.closest(TOMBOL_ANTAR)) return;
   jadwal();
-  if(pesanTutup){e.preventDefault();e.stopPropagation();alert(pesanTutup);}
+  if(pesanTutup){e.preventDefault();e.stopPropagation();popup(pesanTutup);}
 },true);
 function jadwal(){
   const w=new Date(Date.now()+9*3600000), m=w.getUTCHours()*60+w.getUTCMinutes();
@@ -270,9 +270,43 @@ document.addEventListener('click',e=>{
   const gagal=!$('cadangan').hidden;
   if(gagal && ($('alamat').value.trim()||$('link-maps').value.trim())) return;
   e.preventDefault();
-  alert(gagal?'Isi patokan rumah atau tempel link Maps dulu.':'Tekan "Sertakan lokasi saya" dulu sebelum mengirim pesanan.');
-  (gagal?$('alamat'):$('ambil-lokasi')).focus();
+  popup(gagal?'Isi patokan rumah atau tempel link Maps dulu.':'Tekan "Sertakan lokasi saya" dulu sebelum mengirim pesanan.', gagal?$('alamat'):$('ambil-lokasi'));
 },true);
+</script>
+<style>
+#popup{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(8,40,66,.6)}
+#popup[hidden]{display:none}
+#popup .kotak{position:relative;overflow:hidden;width:100%;max-width:340px;border-radius:1rem;padding:28px 22px;text-align:center;color:#fff;background:linear-gradient(160deg,#38bdf8 0%,#0369a1 50%,#d62828 115%);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:muncul .3s ease-out}
+#popup .kotak>*{position:relative;z-index:1}
+#popup i{position:absolute;bottom:-30px;z-index:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.12) 60%);animation:apung 4s linear infinite}
+@keyframes apung{to{transform:translateY(-340px);opacity:0}}
+@keyframes muncul{from{transform:scale(.85);opacity:0}}
+@media (prefers-reduced-motion:reduce){#popup i{display:none}#popup .kotak{animation:none}}
+</style>
+<div id="popup" hidden role="alertdialog" aria-modal="true" aria-labelledby="popup-teks"><div class="kotak">
+  <p style="font-size:2.5rem" aria-hidden="true">💧</p>
+  <p id="popup-teks" style="font-weight:800;margin:8px 0 18px"></p>
+  <button type="button" id="popup-ok" class="btn" style="background:#fff;color:#0369a1;min-width:140px">Oke</button>
+</div></div>
+<script>
+let tujuan=null;
+function popup(teks,fokus){
+  tujuan=fokus||null;
+  document.getElementById('popup-teks').textContent=teks;
+  document.getElementById('popup').hidden=false;
+  document.getElementById('popup-ok').focus({preventScroll:true});
+}
+(()=>{
+  const p=document.getElementById('popup');
+  const tutup=()=>{p.hidden=true; if(tujuan){tujuan.scrollIntoView({block:'center'}); tujuan.focus({preventScroll:true});}};
+  document.getElementById('popup-ok').addEventListener('click',tutup);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden) tutup();});
+  for(let n=0;n<10;n++){
+    const g=document.createElement('i'), u=8+Math.random()*20;
+    g.style.cssText=`width:${u}px;height:${u}px;left:${Math.random()*92}%;animation-delay:-${Math.random()*4}s`;
+    p.firstElementChild.appendChild(g);
+  }
+})();
 </script>
 </body>
 </html>
