@@ -22,6 +22,27 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0369a1">
 <meta name="apple-mobile-web-app-title" content="MASPUL">
+<style>
+.btn{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:kilau 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes kilau{60%,100%{left:130%}}
+.btn:active{filter:brightness(.9)}
+.riak{position:absolute;border-radius:50%;background:currentColor;opacity:.35;transform:scale(0);animation:riak .6s ease-out forwards;pointer-events:none}
+@keyframes riak{to{transform:scale(1);opacity:0}}
+#proses{position:relative;overflow:hidden}
+#proses>*:not(.air-gerak){position:relative;z-index:1}
+.air-gerak{position:absolute;inset:0;pointer-events:none}
+.air-gerak i{position:absolute;bottom:-40px;border-radius:50%;border:2px solid rgba(14,165,233,.55);background:radial-gradient(circle at 30% 30%,#fff,rgba(56,189,248,.3) 60%);animation:naik linear infinite}
+@keyframes naik{0%{transform:translate(0,0);opacity:0}10%{opacity:.8}50%{transform:translate(22px,-320px)}100%{transform:translate(-12px,-750px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.btn::after,.riak,.air-gerak{display:none}}
+</style>
+<style>
+h2{font-size:1.875rem!important;line-height:1.2!important}
+h3{font-size:1.25rem!important;line-height:1.3!important}
+@media (min-width:768px){h2{font-size:2.25rem!important}}
+.rounded-3xl,.rounded-2xl{border-radius:1rem!important}
+#proses li{border-top-width:2px}
+</style>
 </head>
 <body class="font-isi text-dalam bg-white">
 
@@ -89,22 +110,12 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
       <p class="mt-1 text-slate-600">Air dilewatkan pada sinar UV berkapasitas 12 GPM untuk menonaktifkan mikroorganisme.</p>
     </li>
   </ol>
+    <div id="bukti" hidden class="mt-10"><h3 class="font-judul font-extrabold text-xl">Bukti kualitas</h3><div class="mt-4 grid sm:grid-cols-3 gap-5"><figure hidden><a href="bukti-lab.jpg" target="_blank" rel="noopener"><img src="bukti-lab.jpg" alt="Hasil uji laboratorium Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Hasil uji laboratorium</figcaption></figure><figure hidden><a href="bukti-izin.jpg" target="_blank" rel="noopener"><img src="bukti-izin.jpg" alt="Sertifikat laik higiene sanitasi Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Sertifikat laik higiene sanitasi</figcaption></figure><figure hidden><a href="bukti-galon.jpg" target="_blank" rel="noopener"><img src="bukti-galon.jpg" alt="Proses pencucian dan pengisian galon Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Proses pencucian dan pengisian galon</figcaption></figure></div></div>
 </section>
 
 <section id="harga" class="bg-muda py-14">
   <div class="max-w-3xl mx-auto px-4">
-    <h2 class="font-judul font-extrabold text-3xl md:text-4xl text-center">Harga isi ulang per galon</h2>
-    <div class="mt-8 grid max-w-sm mx-auto gap-5">
-      <article class="bg-white rounded-3xl overflow-hidden shadow-lg flex flex-col">
-        <div class="stiker"></div>
-        <div class="p-6 flex flex-col flex-1">
-          <h3 class="font-extrabold text-merah">Pesan Antar</h3>
-          <p class="font-judul font-extrabold text-5xl text-air mt-2">Rp8.000</p>
-          <p class="mt-2 mb-6 text-slate-600">Galon diantar ke alamat Anda. Cocok kalau sedang sibuk.</p>
-          <a class="btn mt-auto bg-merah text-white" href="https://wa.me/6281361127536?text=Halo%20MASPUL%2C%20saya%20mau%20pesan%20antar%20(Rp8.000%2Fgalon).%0AJumlah%3A%20%0AAlamat%3A%20">Pesan diantar</a>
-        </div>
-      </article>
-    </div>
+    <h2 class="font-judul font-extrabold text-3xl md:text-4xl text-center">Harga pesan antar: Rp8.000 per galon</h2>
     <div id="kalkulator" class="scroll-mt-28 mt-8 bg-white rounded-3xl p-6 shadow-lg grid sm:grid-cols-2 gap-4">
       <h3 class="sm:col-span-2 font-judul font-extrabold text-2xl">Hitung dan kirim pesanan</h3>
       <label class="font-extrabold text-sm">Layanan<select id="layanan" class="mt-1 w-full border-2 rounded-xl p-2"><option value="8000">Pesan Antar (Rp8.000)</option></select></label>
@@ -113,9 +124,15 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
       <div id="wrap-lokasi" class="sm:col-span-2">
         <button type="button" id="ambil-lokasi" class="btn border-2 border-air text-air">📍 Sertakan lokasi saya</button>
         <p id="info-lokasi" class="text-sm mt-1" aria-live="polite">Tekan saat Anda berada di rumah yang akan diantar.</p>
+        <div id="cadangan" hidden class="mt-2 border-2 border-air rounded-2xl p-3 text-sm">
+          <p class="font-extrabold">Tanpa GPS juga bisa:</p>
+          <p>1. Isi patokan rumah di kolom Alamat / patokan.<br>2. Kalau mau, buka <a class="underline text-air" href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a>, tekan lama di rumah Anda, ketuk Bagikan, salin link, lalu tempel di bawah.</p>
+          <label class="block mt-2 font-extrabold">Link Maps (opsional)<input id="link-maps" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/..." class="mt-1 w-full border-2 rounded-xl p-2"></label>
+        </div>
       </div>
       <p class="font-judul font-extrabold text-3xl text-air">Total <span id="total"></span></p>
       <a id="kirim" class="btn bg-[#128c4a] text-white" href="https://wa.me/6281361127536">Kirim ke WhatsApp</a>
+      <p class="sm:col-span-2 text-sm text-center"><strong>Cara bayar:</strong> tunai, QRIS, atau transfer. Detail pembayaran dikonfirmasi lewat WhatsApp.</p>
     </div>
   </div>
 </section>
@@ -132,14 +149,13 @@ a:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
 </section>
 </main>
 
-<footer class="bg-dalam text-sky-100 text-center text-sm px-4 pt-6 pb-24">
+<footer class="bg-dalam text-sky-100 text-center text-sm px-4 pt-6 pb-8">
   <p class="font-judul text-xl text-white">Depot Air Minum MASPUL</p>
   <p>Air Sehat &amp; Higienis</p>
   <p class="mt-4 text-xs text-sky-200">&copy; <span id="tahun">2026</span> Depot Air Minum MASPUL. Hak cipta dilindungi.</p>
   <script>document.getElementById('tahun').textContent=new Date().getFullYear()</script>
 </footer>
 
-<a href="https://wa.me/6281361127536?text=Halo%20MASPUL%2C%20saya%20mau%20pesan%20air%20galon." aria-label="Chat WhatsApp 0813-6112-7536" class="btn fixed right-4 bottom-4 z-30 bg-[#128c4a] text-white shadow-xl">💬 WhatsApp</a>
 <script>
 const $=id=>document.getElementById(id);
 let pesanTutup='';
@@ -177,22 +193,22 @@ const s=document.createElement('script'); s.src='jadwal.js?t='+Date.now(); setIn
 let peta='';
 $('ambil-lokasi').addEventListener('click',()=>{
   const info=$('info-lokasi');
-  if(!navigator.geolocation){info.textContent='HP ini tidak mendukung lokasi. Kirim lokasi lewat chat WA.';return;}
+  if(!navigator.geolocation){info.textContent='HP ini tidak mendukung lokasi otomatis.';$('cadangan').hidden=false;return;}
   info.textContent='Mencari lokasi...';
   navigator.geolocation.getCurrentPosition(p=>{
     const {latitude:a,longitude:o,accuracy:r}=p.coords;
     peta=`https://www.google.com/maps?q=${a.toFixed(6)},${o.toFixed(6)}`;
     info.textContent=`Lokasi sudah ditambahkan (akurasi sekitar ${Math.round(r)} m).`;
     hitung();
-  },()=>{info.textContent='Lokasi tidak bisa diambil. Izinkan akses lokasi, atau kirim lewat chat WA.';},{enableHighAccuracy:true,timeout:15000});
+  },()=>{info.textContent='Lokasi tidak bisa diambil atau izin ditolak.';$('cadangan').hidden=false;$('alamat').focus();},{enableHighAccuracy:true,timeout:15000});
 });
 function hitung(){
   const h=+$('layanan').value, q=Math.max(1,parseInt($('jumlah').value,10)||1), t='Rp'+(h*q).toLocaleString('id-ID'), antar=h===8000;
   $('wrap-alamat').hidden=!antar; $('wrap-lokasi').hidden=!antar; $('total').textContent=t;
-  const pesan=`Halo MASPUL, saya mau ${antar?'pesan antar':'ambil sendiri'}.\nJumlah: ${q} galon\nTotal: ${t}`+(antar?`\nAlamat: ${$('alamat').value}`+(peta?`\nLokasi: ${peta}`:''):'');
+  const pesan=`Halo MASPUL, saya mau ${antar?'pesan antar':'ambil sendiri'}.\nJumlah: ${q} galon\nTotal: ${t}`+(antar?`\nAlamat: ${$('alamat').value}`+((peta||$('link-maps').value.trim())?`\nLokasi: ${peta||$('link-maps').value.trim()}`:''):'');
   $('kirim').href='https://wa.me/6281361127536?text='+encodeURIComponent(pesan);
 }
-['layanan','jumlah','alamat'].forEach(i=>$(i).addEventListener('input',hitung)); hitung();
+['layanan','jumlah','alamat','link-maps'].forEach(i=>$(i).addEventListener('input',hitung)); hitung();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -217,7 +233,6 @@ function hitung(){
     gsap.from('#beranda h1, #beranda h1 ~ *',{y:30,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#beranda',start:'top 85%'}});
     const muncul=(target,trigger)=>gsap.from(target,{y:40,opacity:0,duration:.7,stagger:.15,scrollTrigger:{trigger,start:'top 80%'}});
     muncul('#proses li','#proses ol');
-    muncul('#harga article','#harga article');
     muncul('#kalkulator','#kalkulator');
     addEventListener('load',()=>ScrollTrigger.refresh());
   }catch(e){console.warn('GSAP gagal:',e)}
@@ -227,6 +242,24 @@ function hitung(){
     press('.btn',el=>{animate(el,{scale:.95});return()=>animate(el,{scale:1})});
     animate('header span',{rotate:[-6,6,-6]},{duration:2.5,repeat:3});
   }catch(e){console.warn('Motion gagal:',e)}
+})();
+</script>
+<script>
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.btn'); if(!b) return;
+  const r=b.getBoundingClientRect(), d=Math.max(r.width,r.height)*2, s=document.createElement('span');
+  s.className='riak'; s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  b.appendChild(s); setTimeout(()=>s.remove(),650);
+});
+(()=>{
+  const bagian=document.getElementById('proses'), air=document.createElement('div');
+  air.className='air-gerak'; air.setAttribute('aria-hidden','true');
+  for(let n=0;n<22;n++){
+    const g=document.createElement('i'), u=8+Math.random()*22;
+    g.style.cssText=`width:${u}px;height:${u}px;left:${Math.random()*96}%;animation-duration:${5+Math.random()*6}s;animation-delay:-${Math.random()*10}s`;
+    air.appendChild(g);
+  }
+  bagian.prepend(air);
 })();
 </script>
 </body>
