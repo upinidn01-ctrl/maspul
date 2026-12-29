@@ -65,6 +65,7 @@ h3{font-size:1.25rem!important;line-height:1.3!important}
 #proses li{background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 30px rgba(8,40,66,.22),inset 0 1px 0 rgba(255,255,255,.9);padding:1.25rem}
 #proses li h3,#proses li p{color:#08283f}
 </style>
+<style>#bukti img[src="bukti-lab.jpg"]{object-fit:contain;background:#fff}#bukti h3,#bukti figure{background:rgba(255,255,255,.88);border-radius:1rem;padding:.75rem}</style>
 </head>
 <body class="font-isi text-dalam bg-white">
 
@@ -134,7 +135,7 @@ h3{font-size:1.25rem!important;line-height:1.3!important}
       <p class="mt-1 text-slate-600">Air dilewatkan pada sinar UV berkapasitas 12 GPM untuk menonaktifkan mikroorganisme.</p>
     </li>
   </ol>
-    <div id="bukti" hidden class="mt-10"><h3 class="font-judul font-extrabold text-xl">Bukti kualitas</h3><div class="mt-4 grid sm:grid-cols-3 gap-5"><figure hidden><a href="bukti-lab.jpg" target="_blank" rel="noopener"><img src="bukti-lab.jpg" alt="Hasil uji laboratorium Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Hasil uji laboratorium</figcaption></figure><figure hidden><a href="bukti-izin.jpg" target="_blank" rel="noopener"><img src="bukti-izin.jpg" alt="Sertifikat laik higiene sanitasi Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Sertifikat laik higiene sanitasi</figcaption></figure><figure hidden><a href="bukti-galon.jpg" target="_blank" rel="noopener"><img src="bukti-galon.jpg" alt="Proses pencucian dan pengisian galon Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Proses pencucian dan pengisian galon</figcaption></figure></div></div>
+    <div id="bukti" hidden class="mt-10"><div id="uji" class="mb-6"></div><h3 class="font-judul font-extrabold text-xl">Bukti kualitas</h3><div class="mt-4 grid sm:grid-cols-3 gap-5"><figure hidden><a href="bukti-izin.jpg" target="_blank" rel="noopener"><img src="bukti-izin.jpg" alt="Sertifikat laik higiene sanitasi Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Sertifikat laik higiene sanitasi</figcaption></figure><figure hidden><a href="bukti-galon.jpg" target="_blank" rel="noopener"><img src="bukti-galon.jpg" alt="Proses pencucian dan pengisian galon Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Proses pencucian dan pengisian galon</figcaption></figure></div></div>
 </section>
 
 <section id="harga" class="bg-muda py-14">
@@ -460,6 +461,33 @@ document.querySelectorAll('header nav a').forEach(a=>{
   a.addEventListener('click',()=>{a.classList.remove('tekan');void a.offsetWidth;a.classList.add('tekan');});
   a.addEventListener('animationend',e=>{if(e.animationName==='pantul') a.classList.remove('tekan');});
 });
+</script>
+<style>
+.uji{background:rgba(255,255,255,.92);border-radius:1rem;padding:1rem;margin-top:.75rem;color:#0c3a5e}
+.uji a{color:#0369a1;font-weight:800;text-decoration:underline}
+</style>
+<script src="riwayat.js"></script>
+<script>
+(()=>{
+  if(typeof UJI!=='object'||!UJI.length) return;
+  const wadah=document.getElementById('uji'), tgl=s=>new Date(s+'T12:00:00+09:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jayapura'});
+  const el=(t,isi,kelas)=>{const n=document.createElement(t); if(isi) n.textContent=isi; if(kelas) n.className=kelas; return n;};
+  const kartu=u=>{
+    const k=el('div','','uji'), a=el('a','Lihat laporan lengkap'); a.href=u.foto; a.target='_blank'; a.rel='noopener';
+    k.append(el('p','Uji mikrobiologi, '+tgl(u.diuji),'font-extrabold'),el('p',u.status+' ('+u.hasil+')'),el('p','Masa berlaku s.d. '+tgl(u.berlaku),'text-sm'),a);
+    return k;
+  };
+  const urut=[...UJI].sort((x,y)=>y.diuji.localeCompare(x.diuji));
+  const masih=u=>Date.now()<=Date.parse(u.berlaku+'T23:59:59+09:00');
+  const aktif=urut.filter(masih), lama=urut.filter(u=>!masih(u));
+  aktif.forEach(u=>wadah.append(kartu(u)));
+  if(!aktif.length) wadah.append(el('p','Belum ada hasil uji yang masih berlaku ditampilkan.','uji'));
+  if(lama.length){
+    const d=el('details','','uji'); d.append(el('summary','Riwayat hasil uji ('+lama.length+')','font-extrabold'));
+    lama.forEach(u=>d.append(kartu(u))); wadah.append(d);
+  }
+  document.getElementById('bukti').hidden=false;
+})();
 </script>
 </body>
 </html>
