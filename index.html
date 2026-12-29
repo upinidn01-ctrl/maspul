@@ -43,6 +43,18 @@ h3{font-size:1.25rem!important;line-height:1.3!important}
 .rounded-3xl,.rounded-2xl{border-radius:1rem!important}
 #proses li{border-top-width:2px}
 </style>
+<style>
+/* Glassmorphism kalkulator */
+#harga{background:radial-gradient(circle at 12% 30%,#38bdf8 0 110px,transparent 210px),radial-gradient(circle at 90% 55%,#d62828 0 60px,transparent 190px),radial-gradient(circle at 25% 92%,#ffd43b 0 50px,transparent 170px),linear-gradient(160deg,#e0f4ff,#7dd3fc 55%,#0369a1)}
+#kalkulator{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 45px rgba(8,40,66,.25),inset 0 1px 0 rgba(255,255,255,.9);color:#0c3a5e}
+#kalkulator select,#kalkulator input{background:rgba(255,255,255,.7);border:1px solid rgba(3,105,161,.35);color:#0c3a5e}
+#kalkulator #cadangan{background:rgba(255,255,255,.5)}
+</style>
+<style>
+#proses{border-radius:1rem;background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.05)),url("bg-air.jpg") center/cover,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20700%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27l%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%237cc4f5%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23e8f7ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27400%27%20height%3D%27700%27%20fill%3D%27url%28%23l%29%27/%3E%3Cpath%20d%3D%27M0%20330L90%20170L150%20260L250%20110L400%20320V700H0Z%27%20fill%3D%27%236b8fae%27/%3E%3Cpath%20d%3D%27M250%20110L214%20163L242%20152L258%20178L276%20150L292%20169Z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M0%20390Q110%20260%20210%20390T400%20340V700H0Z%27%20fill%3D%27%233f7d5a%27/%3E%3Cpath%20d%3D%27M0%20470Q90%20400%20185%20440L170%20700H0Z%27%20fill%3D%27%232f6446%27/%3E%3Cpath%20d%3D%27M400%20440Q300%20390%20215%20440L250%20700H400Z%27%20fill%3D%27%2327573d%27/%3E%3Cpath%20d%3D%27M188%20420H214C204%20490%20250%20540%20225%20600S330%20670%20350%20700H70C120%20650%20190%20640%20180%20580S200%20490%20188%20420Z%27%20fill%3D%27%235cc0ee%27/%3E%3Cpath%20d%3D%27M197%20430C190%20500%20230%20540%20208%20600S230%20660%20215%20700%27%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27%20fill%3D%27none%27%20opacity%3D%27.8%27/%3E%3C/svg%3E") center/cover}
+#proses li,#proses>h2,#proses>p{background:rgba(255,255,255,.82);border-radius:1rem;padding:.75rem 1rem}
+#proses p{color:#1e3a52}
+</style>
 </head>
 <body class="font-isi text-dalam bg-white">
 
@@ -90,6 +102,8 @@ h3{font-size:1.25rem!important;line-height:1.3!important}
 
 <div class="bg-kuning text-center px-4 py-4 font-extrabold"><p class="text-merah text-lg">Alamat: Jl. Busiri Ujung (Samping Toko Ara)</p><p class="tracking-wider">No. WA: <a href="https://wa.me/6281361127536">0813-6112-7536</a></p></div>
 
+<div class="jalan"><div class="rel"><div><span>Air Sehat &amp; Higienis</span><span aria-hidden="true">💧</span><span>Pesan Antar Rp8.000</span><span aria-hidden="true">💧</span><span>Filterisasi Ozon &amp; UV 12 GPM</span><span aria-hidden="true">💧</span><span>Antar 06.30 - 18.30 WIT</span><span aria-hidden="true">💧</span><span>Jl. Busiri Ujung, Timika</span><span aria-hidden="true">💧</span></div><div aria-hidden="true"><span>Air Sehat &amp; Higienis</span><span aria-hidden="true">💧</span><span>Pesan Antar Rp8.000</span><span aria-hidden="true">💧</span><span>Filterisasi Ozon &amp; UV 12 GPM</span><span aria-hidden="true">💧</span><span>Antar 06.30 - 18.30 WIT</span><span aria-hidden="true">💧</span><span>Jl. Busiri Ujung, Timika</span><span aria-hidden="true">💧</span></div></div></div>
+
 <section id="proses" class="max-w-5xl mx-auto px-4 py-14">
   <h2 class="font-judul font-extrabold text-3xl md:text-4xl">Tiga tahap sampai ke galon Anda</h2>
   <p class="mt-2 text-slate-600">Proses yang menjaga air lebih segar dan tahan lama.</p>
@@ -111,6 +125,7 @@ h3{font-size:1.25rem!important;line-height:1.3!important}
     </li>
   </ol>
     <div id="bukti" hidden class="mt-10"><h3 class="font-judul font-extrabold text-xl">Bukti kualitas</h3><div class="mt-4 grid sm:grid-cols-3 gap-5"><figure hidden><a href="bukti-lab.jpg" target="_blank" rel="noopener"><img src="bukti-lab.jpg" alt="Hasil uji laboratorium Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Hasil uji laboratorium</figcaption></figure><figure hidden><a href="bukti-izin.jpg" target="_blank" rel="noopener"><img src="bukti-izin.jpg" alt="Sertifikat laik higiene sanitasi Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Sertifikat laik higiene sanitasi</figcaption></figure><figure hidden><a href="bukti-galon.jpg" target="_blank" rel="noopener"><img src="bukti-galon.jpg" alt="Proses pencucian dan pengisian galon Depot MASPUL" class="w-full h-56 object-cover rounded-2xl border-2 border-sky-200" onload="this.closest('figure').hidden=false;document.getElementById('bukti').hidden=false"></a><figcaption class="mt-2 text-sm font-extrabold">Proses pencucian dan pengisian galon</figcaption></figure></div></div>
+  <p class="mt-4 text-xs text-right">Gambar latar hanya ilustrasi.</p>
 </section>
 
 <section id="harga" class="bg-muda py-14">
@@ -230,7 +245,7 @@ function hitung(){
   if(window.gsap && window.ScrollTrigger) try{
     gsap.registerPlugin(ScrollTrigger);
     if(lenis) lenis.on('scroll',ScrollTrigger.update);
-    gsap.from('#beranda h1, #beranda h1 ~ *',{y:30,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#beranda',start:'top 85%'}});
+    gsap.from('#beranda h1 ~ *',{y:30,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#beranda',start:'top 85%'}});
     const muncul=(target,trigger)=>gsap.from(target,{y:40,opacity:0,duration:.7,stagger:.15,scrollTrigger:{trigger,start:'top 80%'}});
     muncul('#proses li','#proses ol');
     muncul('#kalkulator','#kalkulator');
@@ -306,6 +321,119 @@ function popup(teks,fokus){
     g.style.cssText=`width:${u}px;height:${u}px;left:${Math.random()*92}%;animation-delay:-${Math.random()*4}s`;
     p.firstElementChild.appendChild(g);
   }
+})();
+</script>
+<style>
+.jalan{overflow:hidden;background:linear-gradient(90deg,#0369a1,#0c3a5e 60%,#d62828);color:#fff;font-weight:800;padding:.75rem 0;white-space:nowrap}
+.rel{display:flex;width:max-content;animation:jalan 25s linear infinite}
+.rel>div{display:flex;gap:1.5rem;padding-right:1.5rem}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.kata{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em}
+.kata>span{display:inline-block;transform:translateY(115%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tampil .kata>span{transform:none}
+@media (prefers-reduced-motion:reduce){.rel{animation:none}.jalan{overflow-x:auto}}
+</style>
+<script>
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver) return;
+  const lihat=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('tampil');lihat.unobserve(e.target);}}),{threshold:.4});
+  document.querySelectorAll('h1,h2').forEach(j=>{
+    const kata=j.textContent.trim().split(/\s+/);
+    j.setAttribute('aria-label',kata.join(' '));
+    j.textContent='';
+    kata.forEach((k,i)=>{
+      const luar=document.createElement('span'), dalam=document.createElement('span');
+      luar.className='kata'; luar.setAttribute('aria-hidden','true');
+      dalam.textContent=k; dalam.style.transitionDelay=i*80+'ms';
+      luar.appendChild(dalam); j.append(luar,' ');
+    });
+    requestAnimationFrame(()=>lihat.observe(j));
+  });
+})();
+</script>
+<style>
+#kalkulator{position:relative;isolation:isolate;overflow:hidden;background:rgba(214,232,244,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#kalkulator canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('kalkulator'), c=document.createElement('canvas'), x=c.getContext('2d');
+  c.setAttribute('aria-hidden','true'); panel.prepend(c);
+  const bulat=(a,b,r,warna)=>{x.fillStyle=warna;x.beginPath();x.arc(a,b,r,0,7);x.fill();};
+  function tetes(a,b,r){
+    x.save(); x.translate(a,b); x.scale(1,1.15);
+    bulat(1,r*.25,r,'rgba(20,60,90,.22)');           // bayangan
+    const g=x.createLinearGradient(0,-r,0,r);        // tetes membalik cahaya: atas gelap, bawah terang
+    g.addColorStop(0,'rgba(60,110,145,.55)'); g.addColorStop(1,'rgba(255,255,255,.9)');
+    bulat(0,0,r*.92,g);
+    bulat(-r*.3,-r*.38,r*.2,'#fff');                 // kilap
+    x.restore();
+  }
+  let lama='';
+  function gambar(){
+    const w=panel.clientWidth, t=panel.clientHeight, d=Math.min(devicePixelRatio||1,2);
+    if(!w||lama===w+'x'+t) return; lama=w+'x'+t;
+    c.width=w*d; c.height=t*d; x.setTransform(d,0,0,d,0,0);
+    let s=11; const acak=()=>(s=(s*16807)%2147483647)/2147483647;
+    for(let i=0;i<40;i++){                           // kabut tidak rata
+      const a=acak()*w, b=acak()*t, r=40+acak()*90, g=x.createRadialGradient(a,b,0,a,b,r);
+      g.addColorStop(0,'rgba(255,255,255,.16)'); g.addColorStop(1,'rgba(255,255,255,0)'); bulat(a,b,r,g);
+    }
+    for(let i=0;i<w*t/45;i++){                       // butiran embun halus
+      const a=acak()*w, b=acak()*t, r=.4+acak()*1.1;
+      bulat(a,b+.6,r,'rgba(40,90,125,.16)'); bulat(a,b,r*.8,'rgba(255,255,255,.75)');
+    }
+    for(let i=0;i<7;i++){                            // jejak air mengalir
+      let a=acak()*w, b=acak()*t*.5; const p=50+acak()*130, l=2.5+acak()*2.5;
+      x.save(); x.globalCompositeOperation='destination-out'; x.lineWidth=l*1.6; x.lineCap='round';
+      x.beginPath(); x.moveTo(a,b);
+      for(let k=1;k<=8;k++){a+=(acak()-.5)*4; x.lineTo(a,b+p*k/8);}
+      x.stroke(); x.restore(); tetes(a,b+p,l*1.5);
+    }
+    for(let i=0;i<w*t/2600;i++) tetes(acak()*w,acak()*t,1.6+Math.pow(acak(),3)*6);
+  }
+  if(window.ResizeObserver) new ResizeObserver(gambar).observe(panel); else gambar();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c2=document.createElement('canvas'), y=c2.getContext('2d');
+  c2.setAttribute('aria-hidden','true'); c.after(c2);
+  const baru=(awal)=>({a:Math.random()*panel.clientWidth,b:awal?Math.random()*panel.clientHeight*.6:-10,r:3.5+Math.random()*3,v:0,diam:Math.random()*2});
+  const air=Array.from({length:22},()=>baru(true));
+  let terlihat=false, lalu=0;
+  function alir(w){
+    if(!terlihat) return;
+    const dt=Math.min((w-lalu)/1000,.05); lalu=w;
+    const d=Math.min(devicePixelRatio||1,2), L=panel.clientWidth, T=panel.clientHeight;
+    if(c2.width!==L*d||c2.height!==T*d){c2.width=L*d;c2.height=T*d;}
+    y.setTransform(d,0,0,d,0,0); y.clearRect(0,0,L,T);
+    x.save(); x.setTransform(d,0,0,d,0,0);
+    air.forEach((p,i)=>{
+      const x0=p.a, y0=p.b;
+      if(p.diam>0){p.diam-=dt;} else {                 // tersendat lalu meluncur, seperti di kaca asli
+        p.v=Math.min(p.v+260*dt,40+p.r*22); p.b+=p.v*dt; p.a+=(Math.random()-.5)*.9;
+        if(Math.random()<dt*1.1){p.diam=.2+Math.random()*1.2;p.v=0;}
+      }
+      x.globalCompositeOperation='destination-out'; x.lineCap='round'; x.lineWidth=p.r*1.5;
+      x.beginPath(); x.moveTo(x0,y0); x.lineTo(p.a,p.b); x.stroke();
+      x.globalCompositeOperation='source-over';
+      if(Math.random()<dt*7&&p.v>0){x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(p.a+(Math.random()-.5)*p.r,p.b-p.r*2,.8+Math.random()*1.4,0,7);x.fill();}
+      const g=y.createLinearGradient(0,p.b-p.r,0,p.b+p.r*1.3);
+      g.addColorStop(0,'rgba(40,90,130,.65)'); g.addColorStop(1,'rgba(255,255,255,.95)');
+      y.fillStyle='rgba(15,50,80,.25)'; y.beginPath(); y.ellipse(p.a+1,p.b+2.5,p.r,p.r*1.35,0,0,7); y.fill();
+      y.fillStyle=g; y.beginPath(); y.moveTo(p.a,p.b-p.r*2);
+      y.quadraticCurveTo(p.a+p.r*1.3,p.b+p.r*.2,p.a,p.b+p.r*1.2);
+      y.quadraticCurveTo(p.a-p.r*1.3,p.b+p.r*.2,p.a,p.b-p.r*2); y.fill();
+      y.fillStyle='#fff'; y.beginPath(); y.arc(p.a-p.r*.3,p.b-p.r*.2,p.r*.22,0,7); y.fill();
+      if(p.b>T+12) air[i]=baru(false);
+    });
+    for(let i=0;i<14;i++){                             // embun terbentuk lagi pelan-pelan
+      x.fillStyle='rgba(255,255,255,.55)'; x.beginPath(); x.arc(Math.random()*L,Math.random()*T,.4+Math.random()*.8,0,7); x.fill();
+    }
+    x.restore(); requestAnimationFrame(alir);
+  }
+  new IntersectionObserver(([e])=>{
+    const mulai=e.isIntersecting&&!terlihat; terlihat=e.isIntersecting;
+    if(mulai){lalu=performance.now();requestAnimationFrame(alir);}
+  }).observe(panel);
 })();
 </script>
 </body>
