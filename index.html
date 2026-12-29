@@ -473,7 +473,6 @@ document.querySelectorAll('header nav a').forEach(a=>{
 .uji{background:rgba(255,255,255,.92);border-radius:1rem;padding:1rem;margin-top:.75rem;color:#0c3a5e}
 .uji a{color:#0369a1;font-weight:800;text-decoration:underline}
 </style>
-<script src="riwayat.js"></script>
 <style>
 #hasil .panel{background:#fff;border-radius:1rem;padding:.75rem;box-shadow:0 16px 35px rgba(8,40,66,.18);border:1px solid #bae6fd}
 #hasil .panel img{display:block;width:100%;height:auto;border-radius:.5rem}
@@ -488,7 +487,7 @@ document.querySelectorAll('header nav a').forEach(a=>{
 @media (prefers-reduced-motion:reduce){.arsip>*{animation:none}.folder,.kartu-arsip{transition:none}}
 </style>
 <script>
-(()=>{
+function tampilUji(){
   const data=typeof UJI==='object'?[...UJI].sort((x,y)=>y.diuji.localeCompare(x.diuji)):[];
   const wadah=document.getElementById('uji'), arsip=document.getElementById('arsip'), folder=document.getElementById('folder');
   const tgl=s=>new Date(s+'T12:00:00+09:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jayapura'});
@@ -508,7 +507,10 @@ document.querySelectorAll('header nav a').forEach(a=>{
   if(!lama.length) arsip.append(el('p','Belum ada riwayat. Hasil uji yang sudah habis masa berlakunya akan tersimpan di sini.','kartu-arsip sm:col-span-3'));
   document.getElementById('jumlah-arsip').textContent='('+lama.length+')';
   folder.addEventListener('click',()=>{arsip.hidden=!arsip.hidden; folder.setAttribute('aria-expanded',!arsip.hidden); folder.firstElementChild.textContent=arsip.hidden?'📁':'📂';});
-})();
+}
+const r=document.createElement('script');
+r.src='riwayat.js?t='+Date.now(); r.onload=r.onerror=tampilUji;
+document.head.appendChild(r);
 </script>
 </body>
 </html>
