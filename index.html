@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KGXE61PQC7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KGXE61PQC7');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Air Minum MASPUL Timika | Isi Ulang Galon & Pesan Antar</title>
@@ -188,6 +190,7 @@ h3{font-size:1.25rem!important;line-height:1.3!important}
   <p>Air Sehat &amp; Higienis</p>
   <p class="mt-4 text-xs text-sky-200">&copy; <span id="tahun">2026</span> Depot Air Minum MASPUL. Hak cipta dilindungi.</p>
   <script>document.getElementById('tahun').textContent=new Date().getFullYear()</script>
+  <p class="mt-2 text-xs text-sky-200">Situs ini memakai Google Analytics untuk menghitung kunjungan.</p>
 </footer>
 
 <script>
@@ -260,7 +263,7 @@ function hitung(){
   const j=aturan(), info=$('info-jarak');
   info.textContent=j?j.teks+'. Minimal pesan '+j.min+' galon.':'Sampai 2 km: bebas jumlah. 2-5 km: minimal 5 galon. Di atas 5 km: minimal 20 galon.';
   info.style.color=j&&q<j.min?'#b91c1c':'';
-  $('kirim').href='https://wa.me/6281361127536?text='+encodeURIComponent(pesan+(j?'\n'+j.teks:''));
+  $('kirim').dataset.url='https://wa.me/6281361127536?text='+encodeURIComponent(pesan+(j?'\n'+j.teks:''));
 }
 ['layanan','jumlah','alamat','link-maps','zona'].forEach(i=>$(i).addEventListener('input',hitung)); hitung();
 </script>
@@ -543,6 +546,16 @@ document.addEventListener('click',e=>{
   if(!j){e.preventDefault(); popup('Pilih perkiraan jarak rumah Anda dari depot.',$('zona')); return;}
   if(q<j.min){e.preventDefault(); popup('Untuk jarak rumah Anda, minimal pemesanan '+j.min+' galon.',$('jumlah'));}
 },true);
+</script>
+<script>
+// Catat kejadian ke Analytics (tanpa data pribadi pelanggan)
+document.addEventListener('click',e=>{
+  if(e.target.closest('#ambil-lokasi')) gtag('event','sertakan_lokasi');
+  if(!e.target.closest('#kirim')||e.defaultPrevented) return;
+  e.preventDefault();
+  gtag('event','generate_lead',{jumlah_galon:Number($('jumlah').value)||1});
+  location.href=$('kirim').dataset.url||$('kirim').href;
+});
 </script>
 </body>
 </html>
